@@ -2,9 +2,9 @@ import React from "react"
 
 const Sidebar = () => {
   return (
-    <div className="min-w-72 bg-accent p-4">
+    <aside className="w-72 shrink-0 bg-sidebar p-4 text-sidebar-foreground">
       <h2>Sidebar</h2>
-    </div>
+    </aside>
   )
 }
 

@@ -2,9 +2,9 @@ import React from "react"
 
 const Navbar = () => {
   return (
-    <div className="flex h-10 items-center bg-accent px-4">
+    <header className="flex h-10 items-center border-b border-border bg-card px-4 text-card-foreground">
       <h2>Navbar</h2>
-    </div>
+    </header>
   )
 }
 
