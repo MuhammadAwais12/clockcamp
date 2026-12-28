@@ -202,6 +202,25 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 - Theme tokens (colors, radius, sidebar, charts) are defined in `app/globals.css` using
   Tailwind v4 `@theme inline` + oklch CSS variables. Do not hardcode hex colors when a
   token exists.
+- **Colors — theme tokens only.** Never use custom/hardcoded colors anywhere in
+  components, modules, or pages: no hex/rgb/hsl/oklch values, no arbitrary color classes
+  (`bg-[#...]`, `text-[...]`, `bg-[color-mix(...)]`), no Tailwind palette colors
+  (`bg-green-500`, `text-white`, `border-gray-200`, etc.), and no inline color styles.
+  Always use the semantic Tailwind theme variables defined in `client/app/globals.css`
+  (`bg-background`, `text-foreground`, `bg-card`, `text-card-foreground`, `bg-popover`,
+  `bg-primary`, `text-primary-foreground`, `bg-secondary`, `bg-muted`,
+  `text-muted-foreground`, `bg-accent`, `text-accent-foreground`, `bg-destructive`,
+  `border-border`, `border-input`, `ring-ring`, `bg-sidebar`, `text-sidebar-foreground`,
+  `bg-sidebar-accent`, `text-sidebar-accent-foreground`, `border-sidebar-border`, etc.).
+- **Need a softer/lighter color?** Reuse the same theme token with an opacity modifier
+  instead of creating a new color — e.g. `bg-primary/10`, `text-muted-foreground/70`,
+  `border-border/50`, `hover:bg-accent/80`, `ring-ring/30`.
+- Raw color values belong **only** in `client/app/globals.css` (`:root` light and `.dark`
+  dark blocks). If a genuinely new semantic color is needed, add the token in both themes
+  and map it in `@theme inline`; then use the Tailwind utility.
+- Do not add `dark:` color overrides for colors already backed by a theme token — the CSS
+  variables swap automatically between light and dark modes. Only use `dark:` for
+  non-color differences (shadows, opacity, etc.).
 - Icons: `lucide-react`.
 
 ## Adding a New Client Feature (Checklist)
