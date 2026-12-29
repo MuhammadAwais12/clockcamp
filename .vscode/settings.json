@@ -1,5 +1,6 @@
 {
   "files.associations": {
     "*.tsx": "typescriptreact"
-  }
+  },
+  "css.lint.unknownAtRules": "ignore"
 }
