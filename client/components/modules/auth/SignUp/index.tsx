@@ -35,7 +35,7 @@ const SignUpModule = () => {
   const onSubmit = () => {}
 
   return (
-    <div className="w-full max-w-110 lg:pt-3">
+    <div className="w-full max-w-md lg:pt-3">
       <h1 className="text-3xl font-semibold">Create your account</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Start a 14-day free trial. No card needed.

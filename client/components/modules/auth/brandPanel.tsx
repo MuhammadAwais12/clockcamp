@@ -3,8 +3,6 @@ import Image from "next/image"
 import React from "react"
 
 import { APP_NAME } from "@/lib/constants"
-import { cn } from "cn"
-import { space_grotesk } from "@/lib/fonts"
 
 const FEATURES = [
   "Timers on the web, Windows and macOS",
@@ -14,7 +12,7 @@ const FEATURES = [
 
 const BrandPanel = () => {
   return (
-    <aside className="flex flex-col bg-sidebar px-5 py-4 text-sidebar-foreground lg:w-11/24 lg:shrink-0 lg:px-12 lg:py-10">
+    <aside className="flex flex-col bg-sidebar px-5 py-4 text-sidebar-foreground lg:w-1/2 lg:shrink-0 lg:px-12 lg:py-10">
       <div className="flex items-center gap-2.5">
         {/* TODO: logo.svg is redrawn from a screenshot; replace it with the original export */}
         <Image src="/logo.svg" alt="" width={34} height={34} loading="eager" />
@@ -27,8 +25,7 @@ const BrandPanel = () => {
         <p className="max-w-md font-heading text-4xl font-semibold text-sidebar-accent-foreground">
           See where the workday goes, with your team in the loop.
         </p>
-        {/* <p className={cn("max-w-md text-base leading-snug", space_grotesk.className)}> */}
-        <p className={cn("max-w-md text-base leading-snug", space_grotesk.className)}>
+        <p className="mt-4 max-w-md text-base leading-snug">
           Time tracking, attendance, timesheets and activity for the whole
           organization, in one place.
         </p>
