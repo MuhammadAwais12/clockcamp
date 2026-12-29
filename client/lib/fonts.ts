@@ -4,5 +4,5 @@ export const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
 export const space_grotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-space-grotesk",
 })

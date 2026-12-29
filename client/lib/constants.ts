@@ -5,6 +5,7 @@ export const APP_DESCRIPTION = "ClockCamp"
 export const ROUTES = {
   dashboard: "/",
   login: "/login",
+  signup: "/signup",
   settings: "/settings",
 } as const
 
