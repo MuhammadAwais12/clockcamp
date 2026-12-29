@@ -59,7 +59,7 @@ clockcamp/
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (`strict`)
 - **Tailwind CSS v4** (no `tailwind.config`; tokens live in `client/app/globals.css`)
 - **shadcn/ui** with **Base UI** (`@base-ui/react`, style `base-rhea`) — not Radix
-- **next-themes** for light/dark/system theming (`D` hotkey toggles theme)
+- **next-themes** for theming; light is the default (`D` hotkey toggles dark)
 - **lucide-react** for icons, **class-variance-authority** for variants
 - Prettier (`semi: false`, double quotes, Tailwind class sorting) + ESLint flat config
   (`client/eslint.config.mjs`): Next core-web-vitals + TypeScript, `eslint-config-prettier`,
@@ -104,6 +104,8 @@ client/
     fonts.ts                      # next/font definitions
     utils.ts                      # cn() helper
     constants.ts                  # app-wide constants (APP_NAME, ROUTES, ...)
+    schemas/                      # Zod form schemas, one file per feature
+      <feature>.schema.ts
     types/                        # shared web types
       index.ts                    # global/shared types (Nullable, Maybe, ...)
       <feature>.ts                # feature-specific types (auth.ts, dashboard.ts, ...)
@@ -143,7 +145,7 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   (`auth/login/index.tsx`, future `auth/register/index.tsx`, etc.).
 - Do NOT nest feature modules under `dashboard/` (no `modules/dashboard/settings`).
 - `index.tsx` is the feature's entry point and exports the `*Module` component.
-- Colocate feature-specific sub-components, local hooks, types, schemas, and helpers
+- Colocate feature-specific sub-components, local hooks, types, and helpers
   inside that feature folder. Use kebab-case for files and PascalCase for components.
 - Put `"use client"` only on the module/leaf components that need it — never on pages
   unless strictly required.
@@ -172,8 +174,12 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   `ROUTES`, ...). Import with `@/lib/constants`. Never hardcode app name, routes, or
   repeated literals in components/pages. Split into `lib/constants/` only if it grows
   large.
-- Feature-specific schema/validation helpers stay colocated with the feature module;
-  promote to `lib/types/` only when shared.
+- **Forms:** React Hook Form + `zodResolver` with the shadcn `Field` components
+  (`@/components/ui/field`). Wrap each input in `Controller` + `Field`, and show messages
+  with `FieldError`. Do not hand-roll labels, errors, or form state.
+- **Validation schemas:** one Zod file per feature in `lib/schemas/<feature>.schema.ts`
+  (`lib/schemas/auth.schema.ts`, ...). Import with `@/lib/schemas/<feature>.schema` and
+  infer form types from the schema.
 - Client-only types/constants stay in `client/lib/`; only cross-app (client + server)
   contracts go into a shared workspace package once the backend exists.
 
@@ -215,6 +221,30 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 - **Need a softer/lighter color?** Reuse the same theme token with an opacity modifier
   instead of creating a new color — e.g. `bg-primary/10`, `text-muted-foreground/70`,
   `border-border/50`, `hover:bg-accent/80`, `ring-ring/30`.
+- **Fonts — two only, used the same way on every screen.**
+  - **Space Grotesk (`font-heading`)**: page titles, section, card and dialog headings, the brand
+    name, large marketing text, and big figures such as dashboard totals and running timers.
+    `h1`–`h6` get it automatically from `globals.css`; add `font-heading` only when large text
+    is not a heading element. Use `font-semibold`, plus `tabular-nums` for figures.
+  - **Inter (`font-sans`, the default)**: everything else — body text, labels, inputs, buttons,
+    navigation, tables, badges, and help text.
+  - Use real heading elements for titles, and never add another font without asking the user.
+- **No custom styling — permanent rule, no exceptions without the user's approval.** In
+  pages, modules, and layout components, never use:
+  - custom CSS: extra CSS files, CSS modules, `<style>` tags, `style={{ }}`, or custom classes
+  - custom colors: hex, rgb, hsl, oklch, or Tailwind palette colors
+  - arbitrary values of any kind: `text-[0.8125rem]`, `mt-[13px]`, `p-[1.5px]`, `w-[45.7%]`,
+    `leading-[1.1]`, `tracking-[-0.02em]`
+  - made-up numbers for margin, padding, gap, width, or height: `mt-1.25`, `max-w-110`,
+    `w-11/24`. Use only Tailwind's documented default steps (`mt-1`, `mt-4`, `p-6`,
+    `max-w-md`, `w-1/2`)
+  - shared class-string constants such as `INPUT_CLASS`
+- **When a design does not fit the scale,** use the nearest standard step; do not match Figma to
+  the pixel with a custom value. If a value is truly needed across the app, ask the user, then
+  add it as a variable in `globals.css` or as a variant or size in `components/ui`.
+- Control styles (height, border, background) live in the shared `components/ui` primitives.
+  Code generated by shadcn may keep its own arbitrary values. Brand image files in
+  `client/public/` may contain their own colors.
 - Raw color values belong **only** in `client/app/globals.css` (`:root` light and `.dark`
   dark blocks). If a genuinely new semantic color is needed, add the token in both themes
   and map it in `@theme inline`; then use the Tailwind utility.
@@ -222,6 +252,7 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   variables swap automatically between light and dark modes. Only use `dark:` for
   non-color differences (shadows, opacity, etc.).
 - Icons: `lucide-react`.
+- Images: use `next/image` with files from `client/public/`; never a raw `<img>`.
 
 ## Adding a New Client Feature (Checklist)
 
@@ -299,13 +330,12 @@ inside `client/` also work.
 
 ## Scaffolding Status
 
-- The client folder structure above is in place as barebones. `client/lib/hooks/*.ts`,
-  `client/lib/store/index.tsx`, `client/lib/types/*.ts`, and `client/lib/constants.ts`
-  are starter/placeholder files. The hooks and store do not import
-  `@tanstack/react-query` or `zustand` yet.
+- The client folder structure above is the target layout. `lib/hooks/`, `lib/store/` and
+  feature type files are created only when a feature needs them; do not add empty
+  placeholder files. `@tanstack/react-query` and `zustand` are not installed yet.
 - Backend is **not initialized** (`server/` has only `README.md`). Do not add API calls
   that expect endpoints until the server exists.
 - When the first real client feature needs React Query/Zustand:
   1. Install the library (`@tanstack/react-query` / `zustand`) in `@clockcamp/client`.
-  2. Replace the relevant placeholder with the real hooks/store implementation.
+  2. Create the hooks/store file in `client/lib/hooks/` or `client/lib/store/`.
   3. Compose the React Query provider in `client/components/providers/index.tsx`.
