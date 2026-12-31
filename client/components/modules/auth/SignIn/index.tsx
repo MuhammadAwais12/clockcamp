@@ -1,11 +1,11 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 
+import GoogleSignIn from "@/components/modules/auth/google-sign-in"
+import PasswordInput from "@/components/modules/auth/password-input"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -18,8 +18,7 @@ import { Input } from "@/components/ui/input"
 import { APP_NAME, ROUTES } from "@/lib/constants"
 import { type LoginInput, loginSchema } from "@/lib/schemas/auth.schema"
 
-const LoginModule = () => {
-  const [showPassword, setShowPassword] = useState(false)
+const SignInModule = () => {
   const { control, handleSubmit } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "", keepSignedIn: true },
@@ -35,22 +34,7 @@ const LoginModule = () => {
         Sign in to {APP_NAME} to track time and see your team.
       </p>
 
-      <Button type="button" variant="outline" size="xl" className="mt-6 w-full">
-        <Image
-          src="/google.svg"
-          alt=""
-          width={18}
-          height={18}
-          className="p-px"
-        />
-        Continue with Google
-      </Button>
-
-      <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-input" />
-        or sign in with email
-        <span className="h-px flex-1 bg-input" />
-      </div>
+      <GoogleSignIn dividerText="or sign in with email" />
 
       <form
         // Without JavaScript the browser submits natively; POST keeps the password out of the URL.
@@ -95,29 +79,15 @@ const LoginModule = () => {
                     Forgot password?
                   </Link>
                 </div>
-                <div className="relative">
-                  <Input
-                    {...field}
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="current-password"
-                    aria-invalid={fieldState.invalid}
-                    aria-describedby={
-                      fieldState.invalid ? "password-error" : undefined
-                    }
-                    className="pr-16"
-                  />
-                  <button
-                    type="button"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    className="absolute inset-y-0 right-0 rounded-lg px-3 text-xs font-semibold text-accent-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
-                  >
-                    {showPassword ? "Hide" : "Show"}
-                  </button>
-                </div>
+                <PasswordInput
+                  {...field}
+                  id="password"
+                  autoComplete="current-password"
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby={
+                    fieldState.invalid ? "password-error" : undefined
+                  }
+                />
                 <FieldError id="password-error" errors={[fieldState.error]} />
               </Field>
             )}
@@ -164,4 +134,4 @@ const LoginModule = () => {
   )
 }
 
-export default LoginModule
+export default SignInModule

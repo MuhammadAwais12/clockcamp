@@ -2,11 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Check } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 
+import GoogleSignIn from "@/components/modules/auth/google-sign-in"
+import PasswordInput from "@/components/modules/auth/password-input"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -24,7 +24,6 @@ import {
 import { cn } from "@/lib/utils"
 
 const SignUpModule = () => {
-  const [showPassword, setShowPassword] = useState(false)
   const { control, handleSubmit } = useForm<SignUpInput>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { fullName: "", email: "", password: "" },
@@ -41,22 +40,7 @@ const SignUpModule = () => {
         Start a 14-day free trial. No card needed.
       </p>
 
-      <Button type="button" variant="outline" size="xl" className="mt-6 w-full">
-        <Image
-          src="/google.svg"
-          alt=""
-          width={18}
-          height={18}
-          className="p-px"
-        />
-        Continue with Google
-      </Button>
-
-      <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-input" />
-        or sign up with email
-        <span className="h-px flex-1 bg-input" />
-      </div>
+      <GoogleSignIn dividerText="or sign up with email" />
 
       <form
         // Without JavaScript the browser submits natively; POST keeps the password out of the URL.
@@ -114,31 +98,17 @@ const SignUpModule = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor="password">Password</FieldLabel>
-                <div className="relative">
-                  <Input
-                    {...field}
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="new-password"
-                    aria-invalid={fieldState.invalid}
-                    aria-describedby={
-                      fieldState.invalid
-                        ? "password-error password-rules"
-                        : "password-rules"
-                    }
-                    className="pr-16"
-                  />
-                  <button
-                    type="button"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    className="absolute inset-y-0 right-0 rounded-lg px-3 text-xs font-semibold text-accent-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
-                  >
-                    {showPassword ? "Hide" : "Show"}
-                  </button>
-                </div>
+                <PasswordInput
+                  {...field}
+                  id="password"
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
+                  aria-describedby={
+                    fieldState.invalid
+                      ? "password-error password-rules"
+                      : "password-rules"
+                  }
+                />
                 <FieldError id="password-error" errors={[fieldState.error]} />
                 <ul
                   id="password-rules"
@@ -185,7 +155,7 @@ const SignUpModule = () => {
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link
-          href={ROUTES.login}
+          href={ROUTES.signin}
           className="font-semibold text-primary underline underline-offset-2"
         >
           Sign in

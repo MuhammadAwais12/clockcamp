@@ -15,7 +15,7 @@ function ThemeProvider({
       disableTransitionOnChange
       {...props}
     >
-      <ThemeHotkey />
+      {process.env.NODE_ENV === "development" && <ThemeHotkey />}
       {children}
     </NextThemesProvider>
   )
@@ -34,6 +34,7 @@ function isTypingTarget(target: EventTarget | null) {
   )
 }
 
+/** Development only: press D to switch between light and dark. */
 function ThemeHotkey() {
   const { resolvedTheme, setTheme } = useTheme()
 
@@ -47,7 +48,8 @@ function ThemeHotkey() {
         return
       }
 
-      if (event.key.toLowerCase() !== "d") {
+      // Browser autofill can dispatch keydown events that have no key.
+      if (event.key?.toLowerCase() !== "d") {
         return
       }
 

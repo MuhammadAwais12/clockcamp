@@ -59,7 +59,8 @@ clockcamp/
 - **Next.js 16** (App Router) + **React 19** + **TypeScript** (`strict`)
 - **Tailwind CSS v4** (no `tailwind.config`; tokens live in `client/app/globals.css`)
 - **shadcn/ui** with **Base UI** (`@base-ui/react`, style `base-rhea`) — not Radix
-- **next-themes** for theming; light is the default (`D` hotkey toggles dark)
+- **next-themes** for theming; light is the default (`D` toggles dark in
+  development only)
 - **lucide-react** for icons, **class-variance-authority** for variants
 - Prettier (`semi: false`, double quotes, Tailwind class sorting) + ESLint flat config
   (`client/eslint.config.mjs`): Next core-web-vitals + TypeScript, `eslint-config-prettier`,
@@ -74,7 +75,8 @@ client/
     layout.tsx                    # root layout: metadata, fonts + <Providers>
     globals.css                   # Tailwind v4 + shadcn theme tokens
     (auth)/                       # public auth route group
-      login/page.tsx              # thin page -> modules/auth/login
+      signin/page.tsx             # thin page -> modules/auth/SignIn
+      signup/page.tsx             # thin page -> modules/auth/SignUp
     (dashboard)/                  # authenticated route group
       layout.tsx                  # wraps children in components/layout
       page.tsx                    # thin page -> modules/dashboard
@@ -87,8 +89,12 @@ client/
       sidebar.tsx
     modules/                      # feature UI (one flat folder per feature)
       auth/                       # auth pages stay grouped under auth/
-        login/index.tsx           # LoginModule
-        # future: register/, forgot-password/...
+        SignIn/index.tsx          # SignInModule
+        SignUp/index.tsx          # SignUpModule
+        brandPanel.tsx            # shared by all auth pages (rendered in the auth layout)
+        google-sign-in.tsx        # shared Google button + divider
+        password-input.tsx        # shared password field with Show/Hide
+        # future: forgot-password/...
       dashboard/index.tsx         # DashboardModule
       settings/index.tsx          # SettingsModule
     providers/                    # app-wide client providers
@@ -142,7 +148,7 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 
 - One flat folder per feature: `components/modules/<feature>/index.tsx`.
 - Exception: **auth pages stay grouped under `components/modules/auth/`**
-  (`auth/login/index.tsx`, future `auth/register/index.tsx`, etc.).
+  (`auth/SignIn/index.tsx`, `auth/SignUp/index.tsx`, etc.).
 - Do NOT nest feature modules under `dashboard/` (no `modules/dashboard/settings`).
 - `index.tsx` is the feature's entry point and exports the `*Module` component.
 - Colocate feature-specific sub-components, local hooks, types, and helpers

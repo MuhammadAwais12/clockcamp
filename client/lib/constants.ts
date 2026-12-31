@@ -5,7 +5,7 @@ export const APP_DESCRIPTION =
 
 export const ROUTES = {
   dashboard: "/",
-  login: "/login",
+  signin: "/signin",
   signup: "/signup",
   forgotPassword: "/forgot-password",
   settings: "/settings",
