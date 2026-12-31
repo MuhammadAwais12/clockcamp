@@ -17,13 +17,15 @@ export const PASSWORD_RULES = [
   },
 ] as const
 
+const emailSchema = z
+  .string()
+  .trim()
+  .min(1, "Enter your work email.")
+  .pipe(z.email("Enter an email like name@company.com."))
+
 export const signUpSchema = z.object({
   fullName: z.string().trim().min(1, "Enter your full name."),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Enter your work email.")
-    .pipe(z.email("Enter an email like name@company.com.")),
+  email: emailSchema,
   password: z
     .string()
     .min(1, "Enter a password.")
@@ -34,3 +36,11 @@ export const signUpSchema = z.object({
 })
 
 export type SignUpInput = z.infer<typeof signUpSchema>
+
+export const loginSchema = z.object({
+  email: emailSchema,
+  password: z.string().min(1, "Enter your password."),
+  keepSignedIn: z.boolean(),
+})
+
+export type LoginInput = z.infer<typeof loginSchema>

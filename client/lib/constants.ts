@@ -1,11 +1,13 @@
 export const APP_NAME = "ClockCamp"
 
-export const APP_DESCRIPTION = "ClockCamp"
+export const APP_DESCRIPTION =
+  "ClockCamp is a time tracking and productivity app designed to help you manage your tasks and projects efficiently."
 
 export const ROUTES = {
   dashboard: "/",
   login: "/login",
   signup: "/signup",
+  forgotPassword: "/forgot-password",
   settings: "/settings",
 } as const
 
