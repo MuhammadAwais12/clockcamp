@@ -17,6 +17,8 @@ export const PASSWORD_RULES = [
   },
 ] as const
 
+const fullNameSchema = z.string().trim().min(1, "Enter your full name.")
+
 const emailSchema = z
   .string()
   .trim()
@@ -32,7 +34,7 @@ const newPasswordSchema = z
   )
 
 export const signUpSchema = z.object({
-  fullName: z.string().trim().min(1, "Enter your full name."),
+  fullName: fullNameSchema,
   email: emailSchema,
   password: newPasswordSchema,
 })
@@ -64,3 +66,13 @@ export const resetPasswordSchema = z
   })
 
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>
+
+export const acceptInvitationSchema = z.object({
+  fullName: fullNameSchema,
+  password: newPasswordSchema,
+  acceptedTerms: z
+    .boolean()
+    .refine((accepted) => accepted, "Check the box to accept the invitation."),
+})
+
+export type AcceptInvitationInput = z.infer<typeof acceptInvitationSchema>

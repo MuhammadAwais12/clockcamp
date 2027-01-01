@@ -9,6 +9,10 @@ export const ROUTES = {
   signup: "/signup",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
+  verifyEmail: "/verify-email",
+  acceptInvitation: "/accept-invitation",
+  terms: "/terms",
+  trackingPolicy: "/tracking-policy",
   settings: "/settings",
 } as const
 

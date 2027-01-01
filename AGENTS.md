@@ -79,6 +79,8 @@ client/
       signup/page.tsx             # thin page -> modules/auth/SignUp
       forgot-password/page.tsx    # thin page -> modules/auth/ForgotPassword
       reset-password/page.tsx     # thin page -> modules/auth/ResetPassword
+      verify-email/page.tsx       # thin page -> modules/auth/VerifyEmail
+      accept-invitation/page.tsx  # thin page -> modules/auth/AcceptInvitation
     (dashboard)/                  # authenticated route group
       layout.tsx                  # wraps children in components/layout
       page.tsx                    # thin page -> modules/dashboard
@@ -99,6 +101,8 @@ client/
         password-rules.tsx        # shared live password checklist
         ForgotPassword/index.tsx  # ForgotPasswordModule
         ResetPassword/index.tsx   # ResetPasswordModule
+        VerifyEmail/index.tsx     # VerifyEmailModule
+        AcceptInvitation/index.tsx # AcceptInvitationModule
       dashboard/index.tsx         # DashboardModule
       settings/index.tsx          # SettingsModule
     providers/                    # app-wide client providers
