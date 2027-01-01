@@ -95,7 +95,7 @@ client/
       auth/                       # auth pages stay grouped under auth/
         sign-in/index.tsx         # SignInModule
         sign-up/index.tsx         # SignUpModule
-        brandPanel.tsx            # shared by all auth pages (rendered in the auth layout)
+        brand-panel.tsx           # shared by all auth pages (rendered in the auth layout)
         google-sign-in.tsx        # shared Google button + divider
         password-input.tsx        # shared password field with Show/Hide
         password-rules.tsx        # shared live password checklist

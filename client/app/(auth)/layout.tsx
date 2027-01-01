@@ -1,6 +1,6 @@
 import React from "react"
 
-import BrandPanel from "@/components/modules/auth/brandPanel"
+import BrandPanel from "@/components/modules/auth/brand-panel"
 
 const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (

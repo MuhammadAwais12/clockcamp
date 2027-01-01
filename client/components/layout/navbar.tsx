@@ -1,7 +1,71 @@
-import React from "react"
+import { Bell, ChevronDown, Search } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+
+// Placeholder: the real values will come from the signed-in user.
+const USER = {
+  name: "Amara Okafor",
+  initials: "AO",
+  role: "Organization owner",
+  unreadNotifications: 4,
+}
 
 const Navbar = () => {
-  return <div>Navbar</div>
+  return (
+    <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 text-card-foreground lg:px-8">
+      <div role="search" className="relative w-full max-w-sm">
+        <Search
+          className="pointer-events-none absolute inset-y-0 left-3.5 my-auto size-4 text-muted-foreground"
+          aria-hidden
+        />
+        <Input
+          type="search"
+          aria-label="Search people, teams, reports"
+          placeholder="Search people, teams, reports"
+          className="bg-muted pl-10"
+        />
+      </div>
+
+      {/* Visual only: the notifications and account menus have no design yet. */}
+      <div className="flex shrink-0 items-center gap-2">
+        <Button
+          variant="outline"
+          size="icon-xl"
+          className="relative"
+          aria-label={`Notifications, ${USER.unreadNotifications} unread`}
+        >
+          <Bell />
+          <span
+            className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-destructive text-xs font-semibold text-primary-foreground"
+            aria-hidden
+          >
+            {USER.unreadNotifications}
+          </span>
+        </Button>
+
+        <Button
+          variant="ghost"
+          size="xl"
+          className="gap-3 px-2"
+          aria-label={`${USER.name}, ${USER.role}, account menu`}
+        >
+          <span className="flex size-9 items-center justify-center rounded-full bg-sidebar text-xs font-semibold text-sidebar-accent-foreground">
+            {USER.initials}
+          </span>
+          <span className="hidden text-left md:block">
+            <span className="block text-sm leading-tight font-semibold">
+              {USER.name}
+            </span>
+            <span className="block text-xs leading-tight font-normal text-muted-foreground">
+              {USER.role}
+            </span>
+          </span>
+          <ChevronDown className="hidden md:block" />
+        </Button>
+      </div>
+    </header>
+  )
 }
 
 export default Navbar
