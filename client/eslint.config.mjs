@@ -35,10 +35,6 @@ const eslintConfig = defineConfig([
       ],
       "@typescript-eslint/no-explicit-any": "warn",
 
-      // Imports
-      "simple-import-sort/imports": "error",
-      "simple-import-sort/exports": "error",
-
       // React
       "react/self-closing-comp": "error",
       "react/jsx-no-useless-fragment": "warn",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import AcceptInvitationModule from "@/components/modules/auth/AcceptInvitation"
+import AcceptInvitationModule from "@/components/modules/auth/accept-invitation"
 
 export const metadata: Metadata = {
   title: "Accept invitation",

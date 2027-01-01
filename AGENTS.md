@@ -64,7 +64,7 @@ clockcamp/
 - **lucide-react** for icons, **class-variance-authority** for variants
 - Prettier (`semi: false`, double quotes, Tailwind class sorting) + ESLint flat config
   (`client/eslint.config.mjs`): Next core-web-vitals + TypeScript, `eslint-config-prettier`,
-  sorted imports (`simple-import-sort`), no unused vars, consistent type imports,
+  no unused vars, consistent type imports,
   `no-explicit-any` (warn), `no-console` (warn, allows warn/error)
 
 ## Client Folder Structure
@@ -75,12 +75,12 @@ client/
     layout.tsx                    # root layout: metadata, fonts + <Providers>
     globals.css                   # Tailwind v4 + shadcn theme tokens
     (auth)/                       # public auth route group
-      signin/page.tsx             # thin page -> modules/auth/SignIn
-      signup/page.tsx             # thin page -> modules/auth/SignUp
-      forgot-password/page.tsx    # thin page -> modules/auth/ForgotPassword
-      reset-password/page.tsx     # thin page -> modules/auth/ResetPassword
-      verify-email/page.tsx       # thin page -> modules/auth/VerifyEmail
-      accept-invitation/page.tsx  # thin page -> modules/auth/AcceptInvitation
+      signin/page.tsx             # thin page -> modules/auth/sign-in
+      signup/page.tsx             # thin page -> modules/auth/sign-up
+      forgot-password/page.tsx    # thin page -> modules/auth/forgot-password
+      reset-password/page.tsx     # thin page -> modules/auth/reset-password
+      verify-email/page.tsx       # thin page -> modules/auth/verify-email
+      accept-invitation/page.tsx  # thin page -> modules/auth/accept-invitation
     (dashboard)/                  # authenticated route group
       layout.tsx                  # wraps children in components/layout
       page.tsx                    # thin page -> modules/dashboard
@@ -93,16 +93,18 @@ client/
       sidebar.tsx
     modules/                      # feature UI (one flat folder per feature)
       auth/                       # auth pages stay grouped under auth/
-        SignIn/index.tsx          # SignInModule
-        SignUp/index.tsx          # SignUpModule
+        sign-in/index.tsx         # SignInModule
+        sign-up/index.tsx         # SignUpModule
         brandPanel.tsx            # shared by all auth pages (rendered in the auth layout)
         google-sign-in.tsx        # shared Google button + divider
         password-input.tsx        # shared password field with Show/Hide
         password-rules.tsx        # shared live password checklist
-        ForgotPassword/index.tsx  # ForgotPasswordModule
-        ResetPassword/index.tsx   # ResetPasswordModule
-        VerifyEmail/index.tsx     # VerifyEmailModule
-        AcceptInvitation/index.tsx # AcceptInvitationModule
+        forgot-password/index.tsx # ForgotPasswordModule
+        reset-password/index.tsx  # ResetPasswordModule
+        verify-email/index.tsx    # VerifyEmailModule
+        accept-invitation/
+          index.tsx               # AcceptInvitationModule
+          invitation-form.tsx     # the form, used only by this module
       dashboard/index.tsx         # DashboardModule
       settings/index.tsx          # SettingsModule
     providers/                    # app-wide client providers
@@ -122,7 +124,7 @@ client/
       <feature>.schema.ts
     types/                        # shared web types
       index.ts                    # global/shared types (Nullable, Maybe, ...)
-      <feature>.ts                # feature-specific types (auth.ts, dashboard.ts, ...)
+      <feature>.types.ts          # feature-specific types (accept-invitation.types.ts, ...)
 
   hooks/                          # NOT used — hooks belong in lib/hooks/ (or colocated in a module)
 ```
@@ -156,11 +158,13 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 
 - One flat folder per feature: `components/modules/<feature>/index.tsx`.
 - Exception: **auth pages stay grouped under `components/modules/auth/`**
-  (`auth/SignIn/index.tsx`, `auth/SignUp/index.tsx`, etc.).
+  (`auth/sign-in/index.tsx`, `auth/sign-up/index.tsx`, etc.).
 - Do NOT nest feature modules under `dashboard/` (no `modules/dashboard/settings`).
 - `index.tsx` is the feature's entry point and exports the `*Module` component.
 - Colocate feature-specific sub-components, local hooks, types, and helpers
-  inside that feature folder. Use kebab-case for files and PascalCase for components.
+  inside that feature folder. Name every folder and file in lowercase
+  kebab-case (`accept-invitation/invitation-form.tsx`), never PascalCase or camelCase. Only the
+  component inside uses PascalCase (`InvitationForm`), and hook files are named `useXxx.ts`.
 - Put `"use client"` only on the module/leaf components that need it — never on pages
   unless strictly required.
 
@@ -178,9 +182,9 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 
 ### 3.1 Types & constants
 
-- **Feature types:** one file per feature in `lib/types/<feature>.ts`
-  (`lib/types/auth.ts`, `lib/types/dashboard.ts`, ...). Import with
-  `@/lib/types/<feature>`.
+- **Feature types:** one file per feature in `lib/types/<feature>.types.ts`
+  (`lib/types/accept-invitation.types.ts`, ...). Import with
+  `@/lib/types/<feature>.types`.
 - **Global/shared types:** `lib/types/index.ts` (`Nullable`, `Maybe`, ...). Import with
   `@/lib/types`. Only put truly cross-feature types here; keep feature-specific types in
   their own file.
@@ -274,7 +278,7 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 2. Create `client/components/modules/<feature>/index.tsx` exporting `<Feature>Module`
    (auth features go under `components/modules/auth/<feature>/`).
 3. Add data hooks `client/lib/hooks/use<Feature>.ts` if the feature talks to the API.
-4. Add feature types in `client/lib/types/<feature>.ts` if needed (global types in
+4. Add feature types in `client/lib/types/<feature>.types.ts` if needed (global types in
    `client/lib/types/index.ts`).
 5. Add shared constants to `client/lib/constants.ts` (routes, app name, fixed values).
 6. Add Zustand slice/state in `client/lib/store/` only if state is truly global.
@@ -335,7 +339,7 @@ Server rules:
 - `npm run build` — build the client
 - `npm run start` — start the production client
 - `npm run lint` — ESLint (client workspace)
-- `npm run lint:fix` — ESLint with autofix (import sorting, etc.)
+- `npm run lint:fix` — ESLint with autofix
 - `npm run typecheck` — `tsc --noEmit` (client workspace)
 - `npm run format` — Prettier (client workspace)
 

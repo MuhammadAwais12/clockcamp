@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import VerifyEmailModule from "@/components/modules/auth/VerifyEmail"
+import VerifyEmailModule from "@/components/modules/auth/verify-email"
 
 export const metadata: Metadata = {
   title: "Verify email",

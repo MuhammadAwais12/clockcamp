@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import SignInModule from "@/components/modules/auth/SignIn"
+import SignInModule from "@/components/modules/auth/sign-in"
 
 export const metadata: Metadata = {
   title: "Sign in",
