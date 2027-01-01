@@ -78,6 +78,7 @@ client/
       signin/page.tsx             # thin page -> modules/auth/SignIn
       signup/page.tsx             # thin page -> modules/auth/SignUp
       forgot-password/page.tsx    # thin page -> modules/auth/ForgotPassword
+      reset-password/page.tsx     # thin page -> modules/auth/ResetPassword
     (dashboard)/                  # authenticated route group
       layout.tsx                  # wraps children in components/layout
       page.tsx                    # thin page -> modules/dashboard
@@ -95,7 +96,9 @@ client/
         brandPanel.tsx            # shared by all auth pages (rendered in the auth layout)
         google-sign-in.tsx        # shared Google button + divider
         password-input.tsx        # shared password field with Show/Hide
+        password-rules.tsx        # shared live password checklist
         ForgotPassword/index.tsx  # ForgotPasswordModule
+        ResetPassword/index.tsx   # ResetPasswordModule
       dashboard/index.tsx         # DashboardModule
       settings/index.tsx          # SettingsModule
     providers/                    # app-wide client providers

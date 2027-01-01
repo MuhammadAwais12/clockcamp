@@ -8,6 +8,7 @@ export const ROUTES = {
   signin: "/signin",
   signup: "/signup",
   forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
   settings: "/settings",
 } as const
 

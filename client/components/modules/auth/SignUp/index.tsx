@@ -1,12 +1,12 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Check } from "lucide-react"
 import Link from "next/link"
 import { Controller, useForm, useWatch } from "react-hook-form"
 
 import GoogleSignIn from "@/components/modules/auth/google-sign-in"
 import PasswordInput from "@/components/modules/auth/password-input"
+import PasswordRules from "@/components/modules/auth/password-rules"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -16,12 +16,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { ROUTES } from "@/lib/constants"
-import {
-  PASSWORD_RULES,
-  type SignUpInput,
-  signUpSchema,
-} from "@/lib/schemas/auth.schema"
-import { cn } from "@/lib/utils"
+import { type SignUpInput, signUpSchema } from "@/lib/schemas/auth.schema"
 
 const SignUpModule = () => {
   const { control, handleSubmit } = useForm<SignUpInput>({
@@ -110,38 +105,7 @@ const SignUpModule = () => {
                   }
                 />
                 <FieldError id="password-error" errors={[fieldState.error]} />
-                <ul
-                  id="password-rules"
-                  className="flex flex-wrap gap-x-4 gap-y-2 pt-0.5 text-xs text-muted-foreground"
-                >
-                  {PASSWORD_RULES.map(({ label, test }) => {
-                    const met = test(password)
-                    return (
-                      <li
-                        key={label}
-                        className={cn(
-                          "flex items-center gap-1.5",
-                          met && "text-accent-foreground"
-                        )}
-                      >
-                        <span
-                          className="flex size-3.5 items-center justify-center"
-                          aria-hidden
-                        >
-                          {met ? (
-                            <Check className="size-3.5" />
-                          ) : (
-                            <span className="h-0.5 w-1.5 rounded-full bg-current" />
-                          )}
-                        </span>
-                        {label}
-                        <span className="sr-only">
-                          {met ? "(met)" : "(not met)"}
-                        </span>
-                      </li>
-                    )
-                  })}
-                </ul>
+                <PasswordRules id="password-rules" password={password} />
               </Field>
             )}
           />

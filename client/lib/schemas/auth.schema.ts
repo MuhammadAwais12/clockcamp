@@ -23,16 +23,18 @@ const emailSchema = z
   .min(1, "Enter your work email.")
   .pipe(z.email("Enter an email like name@company.com."))
 
+const newPasswordSchema = z
+  .string()
+  .min(1, "Enter a password.")
+  .refine(
+    (value) => PASSWORD_RULES.every((rule) => rule.test(value)),
+    "Your password needs to meet all three rules below."
+  )
+
 export const signUpSchema = z.object({
   fullName: z.string().trim().min(1, "Enter your full name."),
   email: emailSchema,
-  password: z
-    .string()
-    .min(1, "Enter a password.")
-    .refine(
-      (value) => PASSWORD_RULES.every((rule) => rule.test(value)),
-      "Your password needs to meet all three rules below."
-    ),
+  password: newPasswordSchema,
 })
 
 export type SignUpInput = z.infer<typeof signUpSchema>
@@ -50,3 +52,15 @@ export const forgotPasswordSchema = z.object({
 })
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>
+
+export const resetPasswordSchema = z
+  .object({
+    password: newPasswordSchema,
+    confirmPassword: z.string().min(1, "Enter your new password again."),
+  })
+  .refine((values) => values.password === values.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "The passwords don’t match.",
+  })
+
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>
