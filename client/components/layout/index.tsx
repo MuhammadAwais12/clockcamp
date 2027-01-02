@@ -1,19 +1,27 @@
 import React from "react"
 
-import Navbar from "./navbar"
-import Sidebar from "./sidebar"
+import { SidebarProvider } from "@/components/ui/sidebar"
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+import Navbar from "./navbar"
+import AppSidebar from "./sidebar"
+
+type LayoutProps = {
+  children: React.ReactNode
+  /** Whether the desktop sidebar starts open, or shrunk to icons. */
+  defaultSidebarOpen?: boolean
+}
+
+const Layout = ({ children, defaultSidebarOpen = true }: LayoutProps) => {
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <Sidebar />
+    <SidebarProvider defaultOpen={defaultSidebarOpen}>
+      <AppSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar />
 
         <main className="flex-1 bg-background p-4">{children}</main>
       </div>
-    </div>
+    </SidebarProvider>
   )
 }
 

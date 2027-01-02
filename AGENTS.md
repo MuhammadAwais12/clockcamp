@@ -37,6 +37,7 @@ clockcamp/
   package.json                    # root workspace scripts
   package-lock.json
   AGENTS.md
+  TODO.md                         # known issues and unfinished work, fixed later
 ```
 
 - Run commands from the repo root; root scripts forward to the `@clockcamp/client` workspace:
@@ -89,8 +90,9 @@ client/
   components/
     layout/                       # app shell
       index.tsx                   # composes Sidebar + Navbar + children
-      navbar.tsx
-      sidebar.tsx
+      navbar.tsx                  # top bar, with the button that opens/closes the sidebar
+      sidebar.tsx                 # AppSidebar, built on components/ui/sidebar
+      nav-items.ts                # menu sections, links and icons
     modules/                      # feature UI (one flat folder per feature)
       auth/                       # auth pages stay grouped under auth/
         sign-in/index.tsx         # SignInModule
@@ -164,7 +166,8 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 - Colocate feature-specific sub-components, local hooks, types, and helpers
   inside that feature folder. Name every folder and file in lowercase
   kebab-case (`accept-invitation/invitation-form.tsx`), never PascalCase or camelCase. Only the
-  component inside uses PascalCase (`InvitationForm`), and hook files are named `useXxx.ts`.
+  component inside uses PascalCase (`InvitationForm`), and hook files are named `useXxx.ts`
+  (`lib/hooks/use-mobile.ts` keeps the name shadcn gave it).
 - Put `"use client"` only on the module/leaf components that need it — never on pages
   unless strictly required.
 
@@ -220,6 +223,17 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
 
 ### 5. UI & styling
 
+- **shadcn/ui first, matched to the design — permanent rule.** Before building any UI, check
+  whether shadcn has a component for it (sidebar, dialog, dropdown menu, table, tabs, card, badge,
+  avatar, ...) and use it, including its sub-parts (`SidebarMenuBadge`, not a styled `<span>`).
+  - Use the most complete component: `sidebar`, not a hand-built sidebar on top of `sheet`.
+  - Then make it match the design with theme tokens, standard Tailwind steps, and variants or
+    sizes in `components/ui`. The design decides the look; shadcn provides the structure and
+    behavior.
+  - Hand-build only what shadcn has no component for, and say so when handing over the work.
+  - Leave out parts of shadcn examples that the design does not show.
+  - When the CLI asks to overwrite an existing `components/ui` file, answer no: those files hold
+    our own changes. Keep files it adds as dependencies (`sidebar` needs `sheet`).
 - Add shadcn primitives with `npx shadcn@latest add <name>` (run inside `client/`) into
   `components/ui/` (Base UI style `base-rhea`; config in `client/components.json`).
 - Use `cn()` from `@/lib/utils` for conditional classes; use `cva` for variants.

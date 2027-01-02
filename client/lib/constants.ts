@@ -5,6 +5,22 @@ export const APP_DESCRIPTION =
 
 export const ROUTES = {
   dashboard: "/",
+  people: "/people",
+  departments: "/departments",
+  teams: "/teams",
+  roles: "/roles",
+  timeTracking: "/time-tracking",
+  attendance: "/attendance",
+  timesheets: "/timesheets",
+  leave: "/leave",
+  screenshots: "/screenshots",
+  apps: "/apps",
+  appCategories: "/app-categories",
+  reports: "/reports",
+  scheduledReports: "/scheduled-reports",
+  settings: "/settings",
+  notifications: "/notifications",
+  billing: "/billing",
   signin: "/signin",
   signup: "/signup",
   forgotPassword: "/forgot-password",
@@ -13,7 +29,9 @@ export const ROUTES = {
   acceptInvitation: "/accept-invitation",
   terms: "/terms",
   trackingPolicy: "/tracking-policy",
-  settings: "/settings",
 } as const
+
+/** Remembers whether the sidebar is open. Written by `components/ui/sidebar.tsx`. */
+export const SIDEBAR_COOKIE_NAME = "sidebar_state"
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES]

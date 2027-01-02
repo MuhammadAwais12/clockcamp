@@ -2,6 +2,7 @@ import { Bell, ChevronDown, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { SidebarTrigger } from "@/components/ui/sidebar"
 
 // Placeholder: the real values will come from the signed-in user.
 const USER = {
@@ -13,7 +14,9 @@ const USER = {
 
 const Navbar = () => {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 text-card-foreground lg:px-8">
+    <header className="flex h-16 shrink-0 items-center gap-4 border-b border-border bg-card px-4 text-card-foreground lg:px-8">
+      <SidebarTrigger variant="outline" size="icon-xl" />
+
       <div role="search" className="relative w-full max-w-sm">
         <Search
           className="pointer-events-none absolute inset-y-0 left-3.5 my-auto size-4 text-muted-foreground"
@@ -28,7 +31,7 @@ const Navbar = () => {
       </div>
 
       {/* Visual only: the notifications and account menus have no design yet. */}
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-2">
         <Button
           variant="outline"
           size="icon-xl"
@@ -53,7 +56,7 @@ const Navbar = () => {
           <span className="flex size-9 items-center justify-center rounded-full bg-sidebar text-xs font-semibold text-sidebar-accent-foreground">
             {USER.initials}
           </span>
-          <span className="hidden text-left md:block">
+          <span className="hidden text-left lg:block">
             <span className="block text-sm leading-tight font-semibold">
               {USER.name}
             </span>
@@ -61,7 +64,7 @@ const Navbar = () => {
               {USER.role}
             </span>
           </span>
-          <ChevronDown className="hidden md:block" />
+          <ChevronDown className="hidden lg:block" />
         </Button>
       </div>
     </header>
