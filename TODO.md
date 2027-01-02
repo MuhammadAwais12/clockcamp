@@ -12,8 +12,16 @@ These links open a 404 until the page is built:
 - [ ] Analytics: `/reports`, `/scheduled-reports`
 - [ ] `/notifications` and `/billing`
 - [ ] Accept invitation links: `/terms` and `/tracking-policy`
-- [ ] Dashboard (`/`) and Organization settings (`/settings`) open, but only show a title
-- [ ] When the sidebar pages exist, remove `prefetch={false}` in `components/layout/sidebar.tsx`
+- [ ] Organization settings (`/settings`) opens, but only shows a title
+- [ ] When the sidebar pages exist, remove `prefetch={false}` in `components/layout/sidebar.tsx`, and in the dashboard sections
+
+## Owner dashboard
+
+- [ ] The period and team filters can be selected, but the numbers don't change
+- [ ] The design doesn't add up: 9 working right now but 5 online; bars total 679h but 742h 18m tracked
+- [ ] Timers are fixed text and don't count up
+- [ ] Everything in `components/modules/dashboard/data.ts` is placeholder data
+- [ ] Phone layout is our own choice; there is no design for it
 
 ## Needs a design
 

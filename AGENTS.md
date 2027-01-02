@@ -107,7 +107,10 @@ client/
         accept-invitation/
           index.tsx               # AcceptInvitationModule
           invitation-form.tsx     # the form, used only by this module
-      dashboard/index.tsx         # DashboardModule
+      dashboard/                  # owner dashboard
+        index.tsx                 # DashboardModule: arranges the sections, passes data as props
+        data.ts                   # placeholder data, imported only by index.tsx
+        <section>.tsx             # one file per section of the design (stat-card.tsx, ...)
       settings/index.tsx          # SettingsModule
     providers/                    # app-wide client providers
       index.tsx                   # composes all providers
@@ -168,6 +171,9 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   kebab-case (`accept-invitation/invitation-form.tsx`), never PascalCase or camelCase. Only the
   component inside uses PascalCase (`InvitationForm`), and hook files are named `useXxx.ts`
   (`lib/hooks/use-mobile.ts` keeps the name shadcn gave it).
+- **Pages with several sections:** one file per section of the design. `index.tsx` only arranges
+  them. Until the backend exists, placeholder data lives in the feature's `data.ts`; only
+  `index.tsx` imports it and passes it down as props, so real data replaces it in one place.
 - Put `"use client"` only on the module/leaf components that need it — never on pages
   unless strictly required.
 
@@ -248,6 +254,8 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   (`bg-background`, `text-foreground`, `bg-card`, `text-card-foreground`, `bg-popover`,
   `bg-primary`, `text-primary-foreground`, `bg-secondary`, `bg-muted`,
   `text-muted-foreground`, `bg-accent`, `text-accent-foreground`, `bg-destructive`,
+  `bg-success`, `text-success-foreground`, `bg-warning`, `text-warning-foreground`, `bg-info`,
+  `text-info-foreground`,
   `border-border`, `border-input`, `ring-ring`, `bg-sidebar`, `text-sidebar-foreground`,
   `bg-sidebar-accent`, `text-sidebar-accent-foreground`, `border-sidebar-border`, etc.).
 - **Need a softer/lighter color?** Reuse the same theme token with an opacity modifier
@@ -255,7 +263,8 @@ Metadata is a route-level concern and lives in `page.tsx`, never in the module.
   `border-border/50`, `hover:bg-accent/80`, `ring-ring/30`.
 - **Fonts — two only, used the same way on every screen.**
   - **Space Grotesk (`font-heading`)**: page titles, section, card and dialog headings, the brand
-    name, large marketing text, and big figures such as dashboard totals and running timers.
+    name, large marketing text, and figures: dashboard totals, running timers, chart values, and
+    numbers in table columns.
     `h1`–`h6` get it automatically from `globals.css`; add `font-heading` only when large text
     is not a heading element. Use `font-semibold`, plus `tabular-nums` for figures.
   - **Inter (`font-sans`, the default)**: everything else — body text, labels, inputs, buttons,

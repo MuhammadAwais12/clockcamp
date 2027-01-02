@@ -1,5 +1,7 @@
 import { Bell, ChevronDown, Search } from "lucide-react"
 
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -39,12 +41,12 @@ const Navbar = () => {
           aria-label={`Notifications, ${USER.unreadNotifications} unread`}
         >
           <Bell />
-          <span
-            className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-destructive text-xs font-semibold text-primary-foreground"
+          <Badge
+            className="absolute -top-2 -right-2 size-5 bg-destructive p-0"
             aria-hidden
           >
             {USER.unreadNotifications}
-          </span>
+          </Badge>
         </Button>
 
         <Button
@@ -53,9 +55,11 @@ const Navbar = () => {
           className="gap-3 px-2"
           aria-label={`${USER.name}, ${USER.role}, account menu`}
         >
-          <span className="flex size-9 items-center justify-center rounded-full bg-sidebar text-xs font-semibold text-sidebar-accent-foreground">
-            {USER.initials}
-          </span>
+          <Avatar className="size-9">
+            <AvatarFallback className="bg-sidebar text-xs font-semibold text-sidebar-accent-foreground">
+              {USER.initials}
+            </AvatarFallback>
+          </Avatar>
           <span className="hidden text-left lg:block">
             <span className="block text-sm leading-tight font-semibold">
               {USER.name}

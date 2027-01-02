@@ -19,7 +19,7 @@ const Layout = ({ children, defaultSidebarOpen = true }: LayoutProps) => {
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar />
 
-        <main className="flex-1 bg-background p-4">{children}</main>
+        <main className="flex-1 bg-background p-4 lg:p-8">{children}</main>
       </div>
     </SidebarProvider>
   )
